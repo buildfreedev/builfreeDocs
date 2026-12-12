@@ -1,0 +1,13 @@
+<p>Open the console (press F12) to see your products.</p>
+
+<script type="module">
+  import { BuildFree } from "https://esm.sh/buildfree@1.0.10";
+
+  const buildfree = new BuildFree({ apiKey: "cms_live_paste-your-api-key-here" });
+
+  const result = await buildfree.getRecords({
+    projectSlug: "your-project-slug", // your project's slug
+    collectionSlug: "products", // your collection's slug
+  });
+  console.log(result);
+</script>

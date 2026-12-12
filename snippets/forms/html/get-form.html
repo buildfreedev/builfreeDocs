@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html>
+<body>
+  <p>Open the console (press F12) to see your form.</p>
+
+  <script type="module">
+    import { BuildFree } from "https://esm.sh/buildfree@1.0.10";
+
+    const buildfree = new BuildFree({ apiKey: "cms_live_paste-your-api-key-here" });
+
+    const form = await buildfree.getForm({
+      projectSlug: "your-project-slug", // your project's slug
+      formSlug: "contact-form", // your form's slug
+    });
+    console.log(form);
+  </script>
+</body>
+</html>

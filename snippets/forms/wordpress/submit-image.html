@@ -1,0 +1,23 @@
+<p>Choose an image. It is sent to BuildFree, and the result appears in the console (press F12).</p>
+<input type="file" id="photo" accept="image/*" />
+<p><img id="preview" width="200" alt="" /></p>
+
+<script type="module">
+  import { BuildFree } from "https://esm.sh/buildfree@1.0.10";
+
+  const buildfree = new BuildFree({ apiKey: "cms_live_paste-your-api-key-here" });
+
+  document.getElementById("photo").addEventListener("change", async (event) => {
+    const file = event.target.files[0];
+    if (!file) return;
+    document.getElementById("preview").src = URL.createObjectURL(file); // show the image
+
+    const result = await buildfree.submitForm({
+      projectSlug: "your-project-slug", // your project's slug
+      formSlug: "photo-form", // your form's slug
+      data: { name: "Test Customer" },
+      files: [{ fieldname: "photo", file }],
+    });
+    console.log(result);
+  });
+</script>

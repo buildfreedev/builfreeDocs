@@ -1,0 +1,218 @@
+@import "tailwindcss";
+
+/* The CMSX dashboard look: near-black panels, a cyan accent, bold sans-serif headings and
+   monospace for slugs and keys. The palette is remapped here, so every existing utility
+   (bg-slate-50, text-indigo-600 ...) picks it up: the slate scale is inverted (50 = darkest
+   surface, 900 = brightest text), `white` becomes the panel colour, and indigo becomes cyan. */
+@theme {
+  --font-sans: "Inter", "Inter Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* Surfaces */
+  --color-white: #0f1216;
+  --color-slate-50: #08090b;
+  --color-slate-100: #191d23;
+  --color-slate-200: #272d35;
+  --color-slate-300: #3a424d;
+
+  /* Text, from dimmest to brightest */
+  --color-slate-400: #78828f;
+  --color-slate-500: #98a2b0;
+  --color-slate-600: #b6bec9;
+  --color-slate-700: #ccd3dc;
+  --color-slate-800: #e3e8ee;
+  --color-slate-900: #f5f8fa;
+  --color-slate-950: #ffffff;
+
+  /* Accent: the dashboard's cyan */
+  --color-indigo-50: #0c2a30;
+  --color-indigo-100: #10373f;
+  --color-indigo-200: #1a5361;
+  --color-indigo-300: #21707f;
+  --color-indigo-400: #22d3ee;
+  --color-indigo-500: #22d3ee;
+  --color-indigo-600: #22d3ee;
+  --color-indigo-700: #67e8f9;
+  --color-indigo-800: #a5f3fc;
+
+  /* Status tints (notes, warnings, success) */
+  --color-emerald-50: #072a1e;
+  --color-emerald-200: #134e3a;
+  --color-emerald-600: #34d399;
+  --color-emerald-700: #6ee7b7;
+  --color-emerald-800: #a7f3d0;
+  --color-emerald-900: #d1fae5;
+
+  --color-amber-50: #2b2007;
+  --color-amber-100: #3a2a09;
+  --color-amber-200: #5c430e;
+  --color-amber-700: #fbbf24;
+  --color-amber-800: #fcd34d;
+  --color-amber-900: #fde68a;
+
+  --color-red-50: #2b1215;
+  --color-red-100: #3d1a1e;
+  --color-red-200: #5a2229;
+  --color-red-400: #f87171;
+  --color-red-500: #ef4444;
+  --color-red-600: #ef4444;
+  --color-red-700: #dc2626;
+  --color-red-900: #fecaca;
+
+  --color-sky-50: #0b2236;
+  --color-sky-200: #1d4c6e;
+  --color-sky-500: #38bdf8;
+  --color-sky-600: #38bdf8;
+  --color-sky-800: #7dd3fc;
+
+  --color-violet-50: #1e1633;
+  --color-violet-600: #a78bfa;
+
+  /* Soft tinted cards (the roadmap on the start page) */
+  --color-sage: #072a1e;
+  --color-butter: #2b2007;
+  --color-lilac: #1e1633;
+  --color-blush: #2b1215;
+  --color-mist: #0b2236;
+
+  /* Corners like the dashboard's cards */
+  --radius-lg: 0.625rem;
+  --radius-xl: 0.875rem;
+  --radius-2xl: 1.125rem;
+}
+
+/* A scope that puts the ordinary light colours back. Used on the mock CUSTOMER websites,
+   the Razorpay window and WordPress admin in the demo videos, which are not dark in real life. */
+.light-scope {
+  --color-white: #ffffff;
+  --color-slate-50: #f8fafc;
+  --color-slate-100: #f1f5f9;
+  --color-slate-200: #e2e8f0;
+  --color-slate-300: #cbd5e1;
+  --color-slate-400: #94a3b8;
+  --color-slate-500: #64748b;
+  --color-slate-600: #475569;
+  --color-slate-700: #334155;
+  --color-slate-800: #1e293b;
+  --color-slate-900: #0f172a;
+  --color-slate-950: #020617;
+
+  --color-indigo-50: #eef2ff;
+  --color-indigo-100: #e0e7ff;
+  --color-indigo-200: #c7d2fe;
+  --color-indigo-300: #a5b4fc;
+  --color-indigo-400: #818cf8;
+  --color-indigo-500: #6366f1;
+  --color-indigo-600: #4f46e5;
+  --color-indigo-700: #4338ca;
+  --color-indigo-800: #3730a3;
+
+  --color-emerald-50: #ecfdf5;
+  --color-emerald-200: #a7f3d0;
+  --color-emerald-600: #059669;
+  --color-emerald-700: #047857;
+  --color-emerald-800: #065f46;
+  --color-emerald-900: #064e3b;
+
+  --color-amber-50: #fffbeb;
+  --color-amber-100: #fef3c7;
+  --color-amber-200: #fde68a;
+  --color-amber-700: #b45309;
+  --color-amber-800: #92400e;
+  --color-amber-900: #78350f;
+
+  --color-red-50: #fef2f2;
+  --color-red-100: #fee2e2;
+  --color-red-200: #fecaca;
+  --color-red-400: #f87171;
+  --color-red-500: #ef4444;
+  --color-red-600: #dc2626;
+  --color-red-700: #b91c1c;
+  --color-red-900: #7f1d1d;
+
+  --color-sky-50: #f0f9ff;
+  --color-sky-200: #bae6fd;
+  --color-sky-500: #0ea5e9;
+  --color-sky-600: #0284c7;
+  --color-sky-800: #075985;
+
+  --color-violet-50: #f5f3ff;
+  --color-violet-600: #7c3aed;
+}
+
+html {
+  scroll-behavior: smooth;
+  color-scheme: dark;
+}
+
+body {
+  font-family: var(--font-sans);
+  background: var(--color-slate-50);
+  color: var(--color-slate-800);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Headlines: bold sans like the dashboard, with a cyan highlight (<em>) */
+h1,
+h2 {
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  color: var(--color-slate-900);
+}
+
+h1 {
+  font-size: clamp(2.2rem, 4.5vw, 3.25rem);
+  letter-spacing: -0.03em;
+  line-height: 1.08;
+}
+
+h2 {
+  font-size: clamp(1.6rem, 2.6vw, 2.1rem);
+}
+
+h1 em,
+h2 em {
+  font-style: normal;
+  color: var(--color-indigo-600);
+}
+
+code,
+pre,
+kbd {
+  font-family: var(--font-mono);
+}
+
+/* Small uppercase mono labels */
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-slate-500);
+}
+
+/* Tab rows scroll sideways on phones without a visible scrollbar */
+.no-scrollbar {
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Dark scrollbars to match the panels */
+* {
+  scrollbar-color: var(--color-slate-300) transparent;
+}
+
+/* Used by the demo videos to fade screens and pop-ups in */
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
